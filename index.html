@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="AgriConnect is a unified agriculture-tech platform connecting farmers, rural workers, buyers, equipment providers, and experts to empower rural communities.">
+  <title>AgriConnect</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/logo.png?v=ac1">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo.png?v=ac1">
+  <link rel="apple-touch-icon" href="assets/images/logo.png?v=ac1">
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons 1.11.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- ======================================================================
+       1. Navigation Bar
+       ====================================================================== -->
+  <header>
+    <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top ac-navbar" aria-label="Primary navigation">
+      <div class="container">
+        <a class="navbar-brand ac-brand" href="#home" aria-label="AgriConnect Home">
+          <span class="ac-brand-mark" aria-hidden="true">
+            <img src="assets/images/logo.png?v=ac1" alt="AgriConnect Logo" class="ac-brand-logo-img">
+          </span>
+          <span data-i18n-brand data-brand-accent="ac-brand-accent">Agri<span
+              class="ac-brand-accent">Connect</span></span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+          aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation menu">
+          <i class="bi bi-list fs-4"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-3 mb-lg-0 gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link ac-nav-link active" href="#home" data-i18n="nav_home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link ac-nav-link" href="#about" data-i18n="nav_about">About Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link ac-nav-link" href="#services" data-i18n="nav_services">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link ac-nav-link" href="#how-it-works" data-i18n="nav_how">How It Works</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link ac-nav-link" href="#contact" data-i18n="nav_contact">Contact</a>
+            </li>
+          </ul>
+
+          <div class="d-flex flex-column flex-lg-row gap-2 align-items-stretch align-items-lg-center">
+            <div data-lang-switcher class="d-flex justify-content-center"></div>
+            <div id="navbarAuthActions"
+              class="d-flex flex-column flex-lg-row gap-2 align-items-stretch align-items-lg-center">
+              <a href="login.html" class="btn-ac-secondary btn-ac-sm" data-i18n="nav_login">
+                Login
+              </a>
+              <a href="register.html" class="btn-ac-primary btn-ac-sm">
+                <span data-i18n="nav_get_started">Get Started</span> <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         2. Hero Section
+         ====================================================================== -->
+    <section id="home" class="ac-hero">
+      <div class="ac-hero-grid-bg" aria-hidden="true"></div>
+
+      <div class="container position-relative">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span data-i18n="hero_eyebrow">Integrated Rural Ag-Tech Platform</span>
+            </span>
+
+            <h1 class="ac-hero-title">
+              <span data-i18n="hero_title_1">Connecting Farmers.</span>
+              <span class="highlight" data-i18n="hero_title_2">Empowering</span>
+              <span data-i18n="hero_title_3">Rural Communities.</span>
+            </h1>
+
+            <p class="ac-hero-lead" data-i18n="hero_lead">
+              AgriConnect brings crop markets, skilled agricultural labour, machinery rentals,
+              waste exchange, government schemes, and certified agronomists together in one
+              modern, easy-to-use digital ecosystem built for rural growth.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#services" class="btn-ac-primary btn-ac-lg">
+                <span data-i18n="hero_explore">Explore Services</span> <i class="bi bi-grid-fill"></i>
+              </a>
+              <a href="register.html" class="btn-ac-secondary btn-ac-lg">
+                <span data-i18n="hero_join">Join AgriConnect</span> <i class="bi bi-person-plus"></i>
+              </a>
+            </div>
+
+            <div class="ac-hero-trust">
+              <span class="ac-hero-trust-item">
+                <i class="bi bi-patch-check-fill"></i> <span data-i18n="hero_trust_1">Direct Market Access</span>
+              </span>
+              <span class="ac-hero-trust-item">
+                <i class="bi bi-shield-check"></i> <span data-i18n="hero_trust_2">Verified Rural Roles</span>
+              </span>
+              <span class="ac-hero-trust-item">
+                <i class="bi bi-phone-fill"></i> <span data-i18n="hero_trust_3">Simple, Accessible UI</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="ac-hero-visual">
+              <div class="ac-hero-frame">
+                <img src="assets/images/hero-farmland.jpg"
+                  alt="Progressive farmer using a tablet in sunlit green farmland" width="1200" height="900">
+                <div class="ac-hero-frame-scrim" aria-hidden="true"></div>
+              </div>
+
+              <!-- Floating insight cards -->
+              <div class="ac-float-card ac-float-card-top">
+                <div class="ac-float-icon ac-float-icon-green" aria-hidden="true">
+                  <i class="bi bi-shop-window"></i>
+                </div>
+                <div>
+                  <div class="ac-float-label" data-i18n="float_1_label">Unified Hub</div>
+                  <div class="ac-float-value" data-i18n="float_1_val">6 Core Ag-Services</div>
+                </div>
+              </div>
+
+              <div class="ac-float-card ac-float-card-bottom">
+                <div class="ac-float-icon ac-float-icon-gold" aria-hidden="true">
+                  <i class="bi bi-graph-up-arrow"></i>
+                </div>
+                <div>
+                  <div class="ac-float-label" data-i18n="float_2_label">Transparent Trade</div>
+                  <div class="ac-float-value" data-i18n="float_2_val">Farmer-to-Buyer Direct</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subtle Ecosystem Capability Strip -->
+    <div class="ac-strip" aria-label="Key platform pillars">
+      <div class="container">
+        <div class="row g-3 text-center">
+          <div class="col-6 col-lg-3">
+            <div class="ac-strip-item">
+              <i class="bi bi-basket2-fill"></i>
+              <span data-i18n="strip_1">Fair Crop Trade</span>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="ac-strip-item">
+              <i class="bi bi-people-fill"></i>
+              <span data-i18n="strip_2">Skilled Workforce</span>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="ac-strip-item">
+              <i class="bi bi-truck"></i>
+              <span data-i18n="strip_3">On-Demand Machinery</span>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="ac-strip-item">
+              <i class="bi bi-recycle"></i>
+              <span data-i18n="strip_4">Circular Farm Economy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         3. Platform Services
+         ====================================================================== -->
+    <section id="services" class="section-py bg-soft">
+      <div class="container">
+        <div class="row justify-content-between align-items-end g-4 mb-5 reveal">
+          <div class="col-lg-7">
+            <span class="eyebrow">
+              <i class="bi bi-grid-1x2-fill"></i> <span data-i18n="svc_eyebrow">Platform Services</span>
+            </span>
+            <h2 class="section-title" data-i18n="svc_title">Everything rural agriculture needs, in one connected place
+            </h2>
+            <p class="section-subtitle" data-i18n="svc_sub">
+              From harvest sales to timely expert guidance, each module is crafted to solve real,
+              everyday challenges faced across farming communities.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="register.html" class="btn-ac-secondary">
+              <span data-i18n="svc_all_btn">Access All Services</span> <i class="bi bi-arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Service 1: Crop Marketplace -->
+          <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+            <article class="ac-service-card">
+              <div class="ac-service-top">
+                <div class="ac-service-icon icon-emerald" aria-hidden="true">
+                  <i class="bi bi-basket3-fill"></i>
+                </div>
+                <span class="ac-service-tag" data-i18n="svc_tag_1">Direct Trade</span>
+              </div>
+              <h3 data-i18n="svc_1_title">Crop Marketplace</h3>
+              <p data-i18n="svc_1_desc">
+                List harvests directly, compare real-time buyer offers, and sell fresh produce
+                transparently without losing margins to unnecessary middlemen.
+              </p>
+              <button type="button" class="ac-explore-link service-explore-btn" data-service="marketplace">
+                <span data-i18n="svc_explore">Explore</span> <i class="bi bi-arrow-right"></i>
+              </button>
+            </article>
+          </div>
+
+          <!-- Service 2: Agricultural Labour -->
+          <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+            <article class="ac-service-card">
+              <div class="ac-service-top">
+                <div class="ac-service-icon icon-amber" aria-hidden="true">
+                  <i class="bi bi-people-fill"></i>
+                </div>
+                <span class="ac-service-tag" data-i18n="svc_tag_2">Workforce</span>
+              </div>
+              <h3 data-i18n="svc_2_title">Agricultural Labour</h3>
+              <p data-i18n="svc_2_desc">
+                Connect farm owners with reliable local workers during peak sowing, weeding,
+                and harvesting seasons while offering steady livelihood opportunities.
+              </p>
+              <button type="button" class="ac-explore-link service-explore-btn" data-service="labour">
+                <span data-i18n="svc_explore">Explore</span> <i class="bi bi-arrow-right"></i>
+              </button>
+            </article>
+          </div>
+
+          <!-- Service 3: Equipment Rental -->
+          <div class="col-md-6 col-lg-4 reveal reveal-delay-3">
+            <article class="ac-service-card">
+              <div class="ac-service-top">
+                <div class="ac-service-icon icon-teal" aria-hidden="true">
+                  <i class="bi bi-gear-wide-connected"></i>
+                </div>
+                <span class="ac-service-tag" data-i18n="svc_tag_3">Machinery</span>
+              </div>
+              <h3 data-i18n="svc_3_title">Equipment Rental</h3>
+              <p data-i18n="svc_3_desc">
+                Rent tractors, harvesters, seed drills, and spraying equipment on flexible
+                schedules—making modern mechanization affordable for small farms.
+              </p>
+              <button type="button" class="ac-explore-link service-explore-btn" data-service="equipment">
+                <span data-i18n="svc_explore">Explore</span> <i class="bi bi-arrow-right"></i>
+              </button>
+            </article>
+          </div>
+
+          <!-- Service 4: Waste Exchange -->
+          <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+            <article class="ac-service-card">
+              <div class="ac-service-top">
+                <div class="ac-service-icon icon-olive" aria-hidden="true">
+                  <i class="bi bi-recycle"></i>
+                </div>
+                <span class="ac-service-tag" data-i18n="svc_tag_4">Sustainability</span>
+              </div>
+              <h3 data-i18n="svc_4_title">Waste Exchange</h3>
+              <p data-i18n="svc_4_desc">
+                Turn crop residue, husks, and organic farm waste into extra income by linking
+                with biomass buyers, compost units, and livestock feed producers.
+              </p>
+              <button type="button" class="ac-explore-link service-explore-btn" data-service="waste">
+                <span data-i18n="svc_explore">Explore</span> <i class="bi bi-arrow-right"></i>
+              </button>
+            </article>
+          </div>
+
+          <!-- Service 5: Government Schemes -->
+          <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+            <article class="ac-service-card">
+              <div class="ac-service-top">
+                <div class="ac-service-icon icon-slate" aria-hidden="true">
+                  <i class="bi bi-bank2"></i>
+                </div>
+                <span class="ac-service-tag" data-i18n="svc_tag_5">Public Support</span>
+              </div>
+              <h3 data-i18n="svc_5_title">Government Schemes</h3>
+              <p data-i18n="svc_5_desc">
+                Discover subsidies, crop insurance programs, irrigation grants, and rural
+                welfare initiatives with clear eligibility checklists and step-by-step guidance.
+              </p>
+              <button type="button" class="ac-explore-link service-explore-btn" data-service="schemes">
+                <span data-i18n="svc_explore">Explore</span> <i class="bi bi-arrow-right"></i>
+              </button>
+            </article>
+          </div>
+
+          <!-- Service 6: Agricultural Experts -->
+          <div class="col-md-6 col-lg-4 reveal reveal-delay-3">
+            <article class="ac-service-card">
+              <div class="ac-service-top">
+                <div class="ac-service-icon icon-forest" aria-hidden="true">
+                  <i class="bi bi-mortarboard-fill"></i>
+                </div>
+                <span class="ac-service-tag" data-i18n="svc_tag_6">Advisory</span>
+              </div>
+              <h3 data-i18n="svc_6_title">Agricultural Experts</h3>
+              <p data-i18n="svc_6_desc">
+                Consult qualified agronomists and soil specialists for practical advice on crop
+                selection, pest management, soil health, and seasonal planning.
+              </p>
+              <button type="button" class="ac-explore-link service-explore-btn" data-service="experts">
+                <span data-i18n="svc_explore">Explore</span> <i class="bi bi-arrow-right"></i>
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. How AgriConnect Works
+         ====================================================================== -->
+    <section id="how-it-works" class="section-py bg-surface">
+      <div class="container">
+        <div class="text-center mx-auto mb-5 reveal" style="max-width: 680px;">
+          <span class="eyebrow">
+            <i class="bi bi-diagram-3-fill"></i> <span data-i18n="how_eyebrow">How It Works</span>
+          </span>
+          <h2 class="section-title" data-i18n="how_title">From sign-up to thriving harvests in four simple steps</h2>
+          <p class="section-subtitle mx-auto" data-i18n="how_sub">
+            Designed with clarity first so every member of the rural ecosystem can start
+            collaborating within minutes.
+          </p>
+        </div>
+
+        <div class="ac-steps-wrapper">
+          <div class="ac-steps-line" aria-hidden="true"></div>
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-3 reveal reveal-delay-1">
+              <div class="ac-step-card">
+                <div class="ac-step-number">01</div>
+                <h3 data-i18n="step_1_t">Create your account</h3>
+                <p data-i18n="step_1_d">
+                  Register quickly with your basic profile details to set up a personalized,
+                  secure AgriConnect workspace.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 reveal reveal-delay-2">
+              <div class="ac-step-card">
+                <div class="ac-step-number">02</div>
+                <h3 data-i18n="step_2_t">Choose your role</h3>
+                <p data-i18n="step_2_d">
+                  Tailor your experience as a farmer, crop buyer, agricultural worker,
+                  equipment owner, or domain expert.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 reveal reveal-delay-3">
+              <div class="ac-step-card">
+                <div class="ac-step-number">03</div>
+                <h3 data-i18n="step_3_t">Access agricultural services</h3>
+                <p data-i18n="step_3_d">
+                  Browse markets, book machinery, hire labour, trade residue, check schemes,
+                  and request expert advice from one dashboard.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 reveal reveal-delay-3">
+              <div class="ac-step-card">
+                <div class="ac-step-number">04</div>
+                <h3 data-i18n="step_4_t">Connect and grow</h3>
+                <p data-i18n="step_4_d">
+                  Build lasting local partnerships, reduce operational costs, and strengthen
+                  long-term village prosperity.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Role Experience Preview -->
+        <div class="ac-role-panel reveal">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+            <div>
+              <h3 class="h5 mb-1">Preview the experience for your role</h3>
+              <p class="small text-muted mb-0">Select a community role to see what AgriConnect unlocks.</p>
+            </div>
+            <span class="ac-step-badge"><i class="bi bi-stars"></i> Interactive Preview</span>
+          </div>
+
+          <div class="ac-role-tabs" role="tablist" aria-label="Community roles">
+            <button type="button" class="ac-role-btn active" role="tab" aria-selected="true" data-role="farmer">
+              <i class="bi bi-flower1"></i> Farmer
+            </button>
+            <button type="button" class="ac-role-btn" role="tab" aria-selected="false" data-role="buyer">
+              <i class="bi bi-bag-check"></i> Buyer
+            </button>
+            <button type="button" class="ac-role-btn" role="tab" aria-selected="false" data-role="labour">
+              <i class="bi bi-person-workspace"></i> Labourer
+            </button>
+            <button type="button" class="ac-role-btn" role="tab" aria-selected="false" data-role="owner">
+              <i class="bi bi-truck"></i> Equipment Owner
+            </button>
+            <button type="button" class="ac-role-btn" role="tab" aria-selected="false" data-role="expert">
+              <i class="bi bi-award"></i> Agri Expert
+            </button>
+          </div>
+
+          <div id="rolePreviewPanel" class="ac-role-detail" aria-live="polite">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-5">
+                <h4 id="rolePreviewTitle" class="h5 fw-bold mb-2">Empowering Every Farming Household</h4>
+                <p id="rolePreviewDesc" class="mb-0 small">
+                  Manage selling, hiring, machinery access, and expert support without juggling
+                  disconnected contacts or middlemen.
+                </p>
+              </div>
+              <div class="col-lg-7">
+                <div id="rolePreviewBenefits" class="row g-2">
+                  <!-- Populated via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. Platform Highlights
+         ====================================================================== -->
+    <section id="highlights" class="section-py ac-highlights">
+      <div class="ac-highlights-bg" aria-hidden="true"></div>
+      <div class="ac-highlights-overlay" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="row justify-content-between align-items-end g-4 mb-5 reveal">
+          <div class="col-lg-7">
+            <span class="eyebrow eyebrow-dark">
+              <i class="bi bi-lightning-charge-fill"></i> <span data-i18n="hl_eyebrow">Platform Highlights</span>
+            </span>
+            <h2 class="section-title" data-i18n="hl_title">Designed around resilient, self-sustaining rural communities
+            </h2>
+            <p class="section-subtitle text-white-50" data-i18n="hl_sub">
+              AgriConnect unites practical farm economics with inclusive digital infrastructure so
+              growth benefits the entire village ecosystem.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3 reveal reveal-delay-1">
+            <div class="ac-highlight-card">
+              <div class="ac-highlight-icon" aria-hidden="true">
+                <i class="bi bi-house-heart-fill"></i>
+              </div>
+              <h3 data-i18n="hl_1_t">Farmers &amp; rural communities</h3>
+              <p data-i18n="hl_1_d">
+                Strengthening household incomes, local dignity, and equal access to digital
+                opportunities across farming villages.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3 reveal reveal-delay-2">
+            <div class="ac-highlight-card">
+              <div class="ac-highlight-icon" aria-hidden="true">
+                <i class="bi bi-tools"></i>
+              </div>
+              <h3 data-i18n="hl_2_t">Agricultural resources</h3>
+              <p data-i18n="hl_2_d">
+                Bringing shared machinery, dependable labour, soil guidance, and verified public
+                support programs closer to every field.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3 reveal reveal-delay-3">
+            <div class="ac-highlight-card">
+              <div class="ac-highlight-icon" aria-hidden="true">
+                <i class="bi bi-diagram-2-fill"></i>
+              </div>
+              <h3 data-i18n="hl_3_t">Marketplace connectivity</h3>
+              <p data-i18n="hl_3_d">
+                Enabling direct discovery between growers, regional buyers, and residue recyclers
+                for fairer pricing and less post-harvest loss.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3 reveal reveal-delay-3">
+            <div class="ac-highlight-card">
+              <div class="ac-highlight-icon" aria-hidden="true">
+                <i class="bi bi-globe-central-south-asia"></i>
+              </div>
+              <h3 data-i18n="hl_4_t">Integrated village development</h3>
+              <p data-i18n="hl_4_d">
+                Turning fragmented rural workflows into a collaborative digital backbone that
+                supports circular, sustainable village progress.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Platform Architecture Metrics -->
+        <div class="ac-stats-bar reveal">
+          <div class="row g-4 text-center">
+            <div class="col-6 col-md-3">
+              <div class="ac-stat-num" data-count="6" data-suffix="">0</div>
+              <div class="ac-stat-label" data-i18n="stat_1">Integrated Service Modules</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="ac-stat-num" data-count="5" data-suffix="">0</div>
+              <div class="ac-stat-label" data-i18n="stat_2">Connected Community Roles</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="ac-stat-num" data-count="100" data-suffix="%">0</div>
+              <div class="ac-stat-label" data-i18n="stat_3">Direct Stakeholder Focus</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="ac-stat-num" data-count="24" data-suffix="/7">0</div>
+              <div class="ac-stat-label" data-i18n="stat_4">Platform Accessibility Vision</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. About AgriConnect
+         ====================================================================== -->
+    <section id="about" class="section-py bg-mint-subtle">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 reveal">
+            <div class="ac-about-media">
+              <div class="ac-about-img-wrap">
+                <img src="assets/images/about-community.jpg"
+                  alt="Farmers collaborating with an agricultural expert holding a tablet in a sunlit field"
+                  width="1200" height="900">
+              </div>
+              <div class="ac-about-badge">
+                <i class="bi bi-compass-fill" aria-hidden="true"></i>
+                <div>
+                  <strong data-i18n="about_badge_t">Purpose-Built AgTech</strong>
+                  <span data-i18n="about_badge_s">Solving real challenges from soil to market</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 reveal reveal-delay-1">
+            <span class="eyebrow">
+              <i class="bi bi-info-circle-fill"></i> <span data-i18n="about_eyebrow">About AgriConnect</span>
+            </span>
+            <h2 class="section-title" data-i18n="about_title">Bridging the gaps that hold rural agriculture back</h2>
+            <p class="mb-3" data-i18n="about_p1">
+              Today, millions of hardworking farmers rely on disconnected informal networks to
+              sell crops, hire seasonal help, rent expensive machines, dispose of crop residue,
+              and understand government support schemes. That fragmentation leads to lower
+              earnings, wasted time, and missed opportunities for entire villages.
+            </p>
+            <p class="mb-0">
+              <strong>AgriConnect exists to change that.</strong> Our purpose is to provide one
+              trustworthy, accessible digital platform where agricultural communities can trade
+              fairly, share resources efficiently, learn from qualified experts, and grow together.
+            </p>
+
+            <div class="ac-problem-list">
+              <div class="ac-problem-item">
+                <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
+                <div>
+                  <strong>Fragmented Markets → Direct Connectivity</strong>
+                  <span>Replace opaque supply chains with transparent farmer-to-buyer discovery.</span>
+                </div>
+              </div>
+
+              <div class="ac-problem-item">
+                <i class="bi bi-clock-history" aria-hidden="true"></i>
+                <div>
+                  <strong>Resource Bottlenecks → Shared Local Access</strong>
+                  <span>Find skilled labour and affordable farm machinery right when seasons demand them.</span>
+                </div>
+              </div>
+
+              <div class="ac-problem-item">
+                <i class="bi bi-lightbulb-fill" aria-hidden="true"></i>
+                <div>
+                  <strong>Information Gaps → Guided Decisions</strong>
+                  <span>Make subsidies, sustainable waste trade, and expert agronomy easy to act on.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#contact" class="btn-ac-primary">
+                <span data-i18n="about_cta">Partner With Us</span> <i class="bi bi-arrow-right"></i>
+              </a>
+              <a href="#how-it-works" class="btn-ac-secondary" data-i18n="about_how">See How It Works</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call-to-Action Banner -->
+    <section class="py-4 bg-surface">
+      <div class="container reveal">
+        <div class="ac-cta-banner">
+          <div class="row align-items-center g-4 position-relative">
+            <div class="col-lg-8">
+              <h2 data-i18n="cta_title">Ready to be part of a smarter rural ecosystem?</h2>
+              <p data-i18n="cta_sub">
+                Join farmers, buyers, workers, equipment owners, and experts building the future
+                of connected village agriculture with AgriConnect.
+              </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <a href="register.html" class="btn-ac-gold btn-ac-lg">
+                <span data-i18n="cta_btn">Get Started Today</span> <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. Contact Section
+         ====================================================================== -->
+    <section id="contact" class="section-py bg-surface">
+      <div class="container">
+        <div class="text-center mx-auto mb-5 reveal" style="max-width: 650px;">
+          <span class="eyebrow">
+            <i class="bi bi-envelope-paper-fill"></i> <span data-i18n="contact_eyebrow">Contact Us</span>
+          </span>
+          <h2 class="section-title" data-i18n="contact_title">Let’s build stronger rural communities together</h2>
+          <p class="section-subtitle mx-auto" data-i18n="contact_sub">
+            Have questions about AgriConnect, partnerships, or upcoming platform modules?
+            Reach out and our team will be glad to connect.
+          </p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <!-- Contact Info Panel -->
+          <div class="col-lg-5 reveal reveal-delay-1">
+            <div class="ac-contact-info">
+              <div>
+                <h3 data-i18n="contact_info_title">Contact Information</h3>
+                <p data-i18n="contact_info_sub">
+                  Connect with the AgriConnect outreach team for general inquiries, community
+                  onboarding, or institutional collaborations.
+                </p>
+
+                <div class="ac-contact-detail">
+                  <div class="ac-contact-icon" aria-hidden="true">
+                    <i class="bi bi-envelope-fill"></i>
+                  </div>
+                  <div>
+                    <div class="ac-contact-detail-label" data-i18n="contact_email_lbl">Email Address</div>
+                    <div class="ac-contact-detail-value">
+                      <a href="mailto:oshirode07@gmail.com">oshirode07@gmail.com</a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ac-contact-detail">
+                  <div class="ac-contact-icon" aria-hidden="true">
+                    <i class="bi bi-telephone-fill"></i>
+                  </div>
+                  <div>
+                    <div class="ac-contact-detail-label" data-i18n="contact_phone_lbl">Phone Number</div>
+                    <div class="ac-contact-detail-value">
+                      <a href="tel:+917498558561">7498558561</a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ac-contact-detail">
+                  <div class="ac-contact-icon" aria-hidden="true">
+                    <i class="bi bi-clock-fill"></i>
+                  </div>
+                  <div>
+                    <div class="ac-contact-detail-label" data-i18n="contact_hours_lbl">Support Hours</div>
+                    <div class="ac-contact-detail-value">
+                      Mon – Sat, 8:00 AM – 7:00 PM IST
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form Card -->
+          <div class="col-lg-7 reveal reveal-delay-2">
+            <div class="ac-contact-form-card">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="h4 mb-0" data-i18n="contact_form_title">Send us a message</h3>
+                <span class="ac-step-badge"><i class="bi bi-envelope-check"></i> Direct Inquiry</span>
+              </div>
+
+              <div id="contactSuccessAlert" class="alert alert-success border-0 rounded-4 d-none mb-4" role="status">
+                <div class="d-flex align-items-start gap-2">
+                  <i class="bi bi-check-circle-fill fs-5 mt-1"></i>
+                  <div>
+                    <strong>Thank you for reaching out!</strong>
+                    <div class="small">
+                      We’ve received your message and our team will get back to you shortly.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <form id="contactForm" class="needs-validation" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="contactName" class="form-label ac-form-label" data-i18n="contact_name">Full Name
+                      *</label>
+                    <input type="text" class="form-control ac-form-control" id="contactName"
+                      placeholder="e.g., Aarav Patel" required minlength="2">
+                    <div class="invalid-feedback">Please enter your full name.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="contactEmail" class="form-label ac-form-label" data-i18n="contact_email">Email Address
+                      *</label>
+                    <input type="email" class="form-control ac-form-control" id="contactEmail"
+                      placeholder="you@example.com" required>
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="contactPhone" class="form-label ac-form-label" data-i18n="contact_phone">Phone
+                      Number</label>
+                    <input type="tel" class="form-control ac-form-control" id="contactPhone"
+                      placeholder="7498558561" pattern="[0-9+\-\s()]{7,20}">
+                    <div class="invalid-feedback">Please enter a valid phone number.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="contactTopic" class="form-label ac-form-label" data-i18n="contact_topic">I am interested
+                      in *</label>
+                    <select class="form-select ac-form-control" id="contactTopic" required>
+                      <option value="" selected disabled>Choose a topic...</option>
+                      <option value="Crop Marketplace">Crop Marketplace</option>
+                      <option value="Agricultural Labour">Agricultural Labour</option>
+                      <option value="Equipment Rental">Equipment Rental</option>
+                      <option value="Waste Exchange">Waste Exchange</option>
+                      <option value="Government Schemes">Government Schemes</option>
+                      <option value="Agricultural Experts">Agricultural Experts</option>
+                      <option value="Community Partnership">Community / Village Partnership</option>
+                    </select>
+                    <div class="invalid-feedback">Please select a topic.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="contactMessage" class="form-label ac-form-label" data-i18n="contact_msg">Message
+                      *</label>
+                    <textarea class="form-control ac-form-control" id="contactMessage" rows="4"
+                      placeholder="Tell us how AgriConnect can support your farm, business, or community..." required
+                      minlength="10"></textarea>
+                    <div class="invalid-feedback">Please enter a message (at least 10 characters).</div>
+                  </div>
+
+                  <div
+                    class="col-12 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 pt-2">
+                    <span class="small text-muted">
+                      <i class="bi bi-lock-fill me-1"></i> Your details remain strictly private.
+                    </span>
+                    <button type="submit" class="btn-ac-primary btn-ac-lg">
+                      <span data-i18n="contact_send">Send Message</span> <i class="bi bi-send-fill"></i>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       8. Footer
+       ====================================================================== -->
+  <footer class="ac-footer">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-4">
+          <a class="ac-brand ac-footer-brand mb-3" href="#home" aria-label="AgriConnect Home">
+            <span class="ac-brand-mark" aria-hidden="true">
+            <img src="assets/images/logo.png?v=ac1" alt="AgriConnect Logo" class="ac-brand-logo-img">
+          </span>
+            <span data-i18n-brand data-brand-accent="text-gold">Agri<span class="text-gold">Connect</span></span>
+          </a>
+          <p class="small mb-3 pe-lg-4" data-i18n="footer_desc">
+            A modern agriculture-tech platform bridging crop markets, skilled labour, machinery,
+            sustainable waste exchange, public schemes, and expert advisory to empower rural
+            communities.
+          </p>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h5 data-i18n="footer_quick">Quick Links</h5>
+          <ul class="ac-footer-links">
+            <li><a href="#home" data-i18n="nav_home">Home</a></li>
+            <li><a href="#about" data-i18n="nav_about">About Us</a></li>
+            <li><a href="#services" data-i18n="nav_services">Services</a></li>
+            <li><a href="#how-it-works" data-i18n="nav_how">How It Works</a></li>
+            <li><a href="#highlights">Highlights</a></li>
+            <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <h5 data-i18n="footer_services">Services</h5>
+          <ul class="ac-footer-links">
+            <li><button type="button" class="service-explore-btn" data-service="marketplace"
+                data-i18n="svc_1_title">Crop Marketplace</button></li>
+            <li><button type="button" class="service-explore-btn" data-service="labour"
+                data-i18n="svc_2_title">Agricultural Labour</button></li>
+            <li><button type="button" class="service-explore-btn" data-service="equipment"
+                data-i18n="svc_3_title">Equipment Rental</button></li>
+            <li><button type="button" class="service-explore-btn" data-service="waste" data-i18n="svc_4_title">Waste
+                Exchange</button></li>
+            <li><button type="button" class="service-explore-btn" data-service="schemes"
+                data-i18n="svc_5_title">Government Schemes</button></li>
+            <li><button type="button" class="service-explore-btn" data-service="experts"
+                data-i18n="svc_6_title">Agricultural Experts</button></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+          <h5 data-i18n="footer_contact">Contact</h5>
+          <div class="ac-footer-contact-item">
+            <i class="bi bi-envelope-fill"></i>
+            <span>oshirode07@gmail.com</span>
+          </div>
+          <div class="ac-footer-contact-item">
+            <i class="bi bi-telephone-fill"></i>
+            <span>7498558561</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button type="button" id="backToTop" class="ac-back-to-top" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- ======================================================================
+       Modal: Service Details (Dynamic)
+       ====================================================================== -->
+  <div class="modal fade" id="serviceDetailModal" tabindex="-1" aria-labelledby="serviceDetailTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content ac-modal-content">
+        <div class="modal-header ac-modal-header-dark">
+          <div class="d-flex align-items-center gap-3">
+            <div id="serviceModalIconWrap" class="ac-highlight-icon mb-0" style="width:46px;height:46px;">
+              <i id="serviceModalIcon" class="bi bi-basket3-fill"></i>
+            </div>
+            <div>
+              <div id="serviceModalTag" class="small text-gold fw-semibold text-uppercase"
+                style="letter-spacing:0.06em;">Module</div>
+              <h5 class="modal-title mb-0" id="serviceDetailTitle">Service Name</h5>
+            </div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body ac-modal-body">
+          <p id="serviceModalSummary" class="mb-4"></p>
+
+          <h6 class="fw-bold text-uppercase small text-muted mb-3" style="letter-spacing:0.05em;">
+            Key Capabilities
+          </h6>
+          <div id="serviceModalFeatures" class="row g-3 mb-4"></div>
+
+          <div class="p-3 rounded-4 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3"
+            style="background-color: var(--ac-mint-50); border: 1px solid rgba(27,107,74,0.14);">
+            <div>
+              <div class="small fw-semibold text-emerald">Who benefits most?</div>
+              <div id="serviceModalAudience" class="small text-dark"></div>
+            </div>
+            <a href="register.html" class="btn-ac-primary btn-ac-sm flex-shrink-0">
+              Get Started <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <!-- Multi-Language Engine (10 Indian Languages + Startup Picker) -->
+  <script src="js/i18n.js"></script>
+
+  <!-- Firebase Config & Auth Service (optional navbar session check) -->
+  <script src="js/firebase-config.js?v=2"></script>
+  <script src="js/auth-service.js?v=3"></script>
+
+  <!-- Custom Interactivity -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>

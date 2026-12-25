@@ -1,0 +1,952 @@
+/* ==========================================================================
+   AgriConnect — Auth Pages (Login, Register, Verify OTP) & Dashboard Styles
+   Extends design tokens defined in css/styles.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Split Auth Shell
+   -------------------------------------------------------------------------- */
+.ac-auth-page {
+  min-height: 100vh;
+  background-color: var(--ac-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.ac-auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(360px, 44%) 1fr;
+}
+
+/* Left Brand Panel */
+.ac-auth-visual {
+  position: relative;
+  background-color: var(--ac-forest-950);
+  color: #ffffff;
+  padding: 2.75rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.ac-auth-visual-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.36;
+  transform: scale(1.03);
+}
+
+.ac-auth-visual-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    165deg,
+    rgba(9, 37, 28, 0.9) 0%,
+    rgba(15, 61, 46, 0.8) 52%,
+    rgba(9, 37, 28, 0.95) 100%
+  );
+}
+
+.ac-auth-visual-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.ac-auth-visual h1,
+.ac-auth-visual h2 {
+  color: #ffffff;
+  letter-spacing: -0.025em;
+}
+
+.ac-auth-feature-list {
+  display: grid;
+  gap: 0.95rem;
+  margin-top: 2rem;
+}
+
+.ac-auth-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.ac-auth-feature-item i {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(240, 184, 91, 0.18);
+  color: var(--ac-gold-400);
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.ac-auth-feature-item strong {
+  display: block;
+  font-size: 0.91rem;
+  color: #ffffff;
+  margin-bottom: 0.1rem;
+}
+
+.ac-auth-feature-item span {
+  font-size: 0.81rem;
+  color: rgba(255, 255, 255, 0.76);
+  line-height: 1.45;
+}
+
+.ac-auth-visual-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ac-role-chip {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--ac-radius-pill);
+}
+
+/* Right Form Column */
+.ac-auth-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem 2.25rem;
+  position: relative;
+}
+
+.ac-auth-topbar {
+  position: absolute;
+  top: 1.5rem;
+  left: 2.25rem;
+  right: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ac-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ac-forest-900);
+}
+
+.ac-back-link:hover {
+  color: var(--ac-emerald-600);
+  transform: translateX(-2px);
+}
+
+.ac-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.78rem;
+  border-radius: var(--ac-radius-pill);
+  font-size: 0.74rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.ac-mode-pill.demo {
+  background-color: var(--ac-gold-100);
+  color: #8a570b;
+  border-color: rgba(200, 134, 34, 0.28);
+}
+
+.ac-mode-pill.live {
+  background-color: var(--ac-mint-100);
+  color: var(--ac-emerald-700);
+  border-color: rgba(27, 107, 74, 0.24);
+}
+
+.ac-auth-card {
+  width: 100%;
+  max-width: 500px;
+  margin: 4rem auto 1.5rem;
+  background-color: var(--ac-surface);
+  border: 1px solid var(--ac-border);
+  border-radius: 24px;
+  padding: 2.4rem 2.2rem;
+  box-shadow: var(--ac-shadow-md);
+}
+
+.ac-auth-card-wide {
+  max-width: 650px;
+}
+
+.ac-auth-heading {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--ac-forest-950);
+  margin-bottom: 0.4rem;
+}
+
+.ac-auth-sub {
+  font-size: 0.92rem;
+  color: var(--ac-muted);
+  margin-bottom: 1.65rem;
+}
+
+/* Password Input Group with Eye Toggle */
+.ac-password-wrap {
+  position: relative;
+}
+
+.ac-password-wrap .ac-form-control {
+  padding-right: 3rem;
+}
+
+.ac-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.65rem;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ac-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.ac-password-toggle:hover {
+  background-color: var(--ac-mint-50);
+  color: var(--ac-forest-900);
+}
+
+/* Password Strength Meter */
+.ac-strength-wrap {
+  margin-top: 0.55rem;
+}
+
+.ac-strength-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.ac-strength-bar {
+  height: 5px;
+  border-radius: 999px;
+  background-color: #e4ebe7;
+  transition: background-color 0.25s ease;
+}
+
+.ac-strength-bar.level-1 { background-color: #d9534f; }
+.ac-strength-bar.level-2 { background-color: #e09f3e; }
+.ac-strength-bar.level-3 { background-color: #4a9d71; }
+.ac-strength-bar.level-4 { background-color: #166544; }
+
+.ac-strength-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--ac-muted);
+}
+
+/* Input with leading icon */
+.ac-input-icon-wrap {
+  position: relative;
+}
+
+.ac-input-icon-wrap > i {
+  position: absolute;
+  top: 50%;
+  left: 0.95rem;
+  transform: translateY(-50%);
+  color: var(--ac-muted);
+  pointer-events: none;
+  font-size: 1rem;
+}
+
+.ac-input-icon-wrap .ac-form-control {
+  padding-left: 2.65rem;
+}
+
+/* Fix validation feedback placement inside icon/password wrappers */
+.ac-field-error {
+  font-size: 0.79rem;
+  color: #c0392b;
+  margin-top: 0.3rem;
+  display: none;
+}
+
+.ac-field-error.visible {
+  display: block;
+}
+
+.ac-form-control.is-invalid-custom {
+  border-color: #d9534f;
+  background-color: #fffafa;
+}
+
+.ac-form-control.is-valid-custom {
+  border-color: var(--ac-emerald-500);
+}
+
+/* --------------------------------------------------------------------------
+   Registration Stepper
+   -------------------------------------------------------------------------- */
+.ac-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.85rem;
+  position: relative;
+}
+
+.ac-stepper::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: 16%;
+  right: 16%;
+  height: 2px;
+  background-color: #e2e9e5;
+  z-index: 0;
+}
+
+.ac-stepper-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.38rem;
+  flex: 1;
+  text-align: center;
+}
+
+.ac-stepper-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background-color: #edf2ef;
+  color: var(--ac-muted);
+  border: 2px solid #dfe7e3;
+  transition: all 0.25s var(--ac-ease);
+}
+
+.ac-stepper-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ac-muted);
+}
+
+.ac-stepper-item.active .ac-stepper-dot {
+  background: linear-gradient(135deg, var(--ac-forest-900) 0%, var(--ac-emerald-600) 100%);
+  border-color: var(--ac-forest-900);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(15, 61, 46, 0.25);
+}
+
+.ac-stepper-item.active .ac-stepper-label {
+  color: var(--ac-forest-950);
+}
+
+.ac-stepper-item.done .ac-stepper-dot {
+  background-color: var(--ac-mint-100);
+  border-color: var(--ac-emerald-600);
+  color: var(--ac-emerald-700);
+}
+
+.ac-stepper-item.done .ac-stepper-label {
+  color: var(--ac-emerald-700);
+}
+
+/* Role Selection Cards Grid */
+.ac-role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem;
+}
+
+.ac-role-card-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ac-role-card-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  border: 1.5px solid var(--ac-border-strong);
+  background-color: #fbfcfb;
+  cursor: pointer;
+  height: 100%;
+  transition: all 0.22s var(--ac-ease);
+}
+
+.ac-role-card-label:hover {
+  border-color: var(--ac-emerald-500);
+  background-color: var(--ac-mint-50);
+  transform: translateY(-2px);
+}
+
+.ac-role-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.ac-role-card-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ac-ink);
+  line-height: 1.25;
+}
+
+.ac-role-card-desc {
+  font-size: 0.75rem;
+  color: var(--ac-muted);
+  line-height: 1.38;
+  margin-top: 0.2rem;
+}
+
+.ac-role-card-check {
+  margin-left: auto;
+  color: transparent;
+  font-size: 1.15rem;
+  transition: color 0.2s ease;
+}
+
+.ac-role-card-input:checked + .ac-role-card-label {
+  border-color: var(--ac-emerald-600);
+  background-color: var(--ac-mint-50);
+  box-shadow: 0 0 0 3px rgba(46, 158, 109, 0.14);
+}
+
+.ac-role-card-input:checked + .ac-role-card-label .ac-role-card-check {
+  color: var(--ac-emerald-700);
+}
+
+.ac-role-card-span {
+  grid-column: span 2;
+}
+
+/* Review Summary Box */
+.ac-review-box {
+  background-color: var(--ac-bg);
+  border: 1px solid var(--ac-border);
+  border-radius: 18px;
+  padding: 1.25rem;
+}
+
+.ac-review-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed var(--ac-border);
+  font-size: 0.89rem;
+}
+
+.ac-review-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ac-review-row:first-child {
+  padding-top: 0;
+}
+
+.ac-review-key {
+  color: var(--ac-muted);
+  font-weight: 500;
+}
+
+.ac-review-val {
+  color: var(--ac-ink);
+  font-weight: 600;
+  text-align: right;
+  word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   Account Verification OTP UI
+   -------------------------------------------------------------------------- */
+.ac-verify-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  background-color: var(--ac-bg);
+  border: 1px solid var(--ac-border);
+  border-radius: 14px;
+  margin-bottom: 1.5rem;
+}
+
+.ac-verify-tab {
+  border: none;
+  background: transparent;
+  color: var(--ac-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.62rem 0.75rem;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: all 0.2s ease;
+}
+
+.ac-verify-tab.active {
+  background-color: var(--ac-surface);
+  color: var(--ac-forest-900);
+  box-shadow: var(--ac-shadow-xs);
+}
+
+.ac-otp-group {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.6rem;
+  margin: 1.25rem 0;
+}
+
+.ac-otp-input {
+  width: 100%;
+  height: 58px;
+  border-radius: 14px;
+  border: 1.5px solid var(--ac-border-strong);
+  background-color: #fbfcfb;
+  text-align: center;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ac-forest-950);
+  transition: all 0.18s ease;
+}
+
+.ac-otp-input:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--ac-emerald-600);
+  box-shadow: 0 0 0 4px rgba(46, 158, 109, 0.15);
+  transform: translateY(-2px);
+}
+
+.ac-otp-input.filled {
+  border-color: var(--ac-emerald-600);
+  background-color: var(--ac-mint-50);
+}
+
+/* --------------------------------------------------------------------------
+   Dashboard Shell
+   -------------------------------------------------------------------------- */
+.ac-dash-body {
+  background-color: #f3f6f4;
+  min-height: 100vh;
+}
+
+.ac-dash-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.ac-dash-sidebar {
+  width: 268px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--ac-forest-950) 0%, var(--ac-forest-900) 100%);
+  color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.2rem;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1040;
+  transition: transform 0.28s var(--ac-ease);
+}
+
+.ac-dash-nav {
+  list-style: none;
+  padding: 0;
+  margin: 1.85rem 0 auto;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.ac-dash-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.89rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.76);
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  background: transparent;
+  text-align: left;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ac-dash-nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.ac-dash-nav-item.active {
+  background-color: rgba(240, 184, 91, 0.16);
+  color: var(--ac-gold-400);
+  font-weight: 600;
+}
+
+.ac-dash-nav-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.15rem 0.48rem;
+  border-radius: var(--ac-radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ac-dash-main {
+  flex: 1;
+  margin-left: 268px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ac-dash-topbar {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ac-border);
+  padding: 0.95rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.ac-dash-content {
+  padding: 2rem;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.ac-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--ac-forest-900) 0%, var(--ac-emerald-600) 100%);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ac-dash-hero {
+  background: linear-gradient(135deg, var(--ac-forest-900) 0%, var(--ac-emerald-700) 70%, #248058 100%);
+  color: #ffffff;
+  border-radius: 24px;
+  padding: 2rem 2.2rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--ac-shadow-sm);
+}
+
+.ac-dash-hero::after {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -50px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 184, 91, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.ac-dash-hero h1 {
+  color: #ffffff;
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  margin-bottom: 0.35rem;
+}
+
+.ac-kpi-card {
+  background-color: var(--ac-surface);
+  border: 1px solid var(--ac-border);
+  border-radius: 18px;
+  padding: 1.35rem;
+  height: 100%;
+  box-shadow: var(--ac-shadow-xs);
+  transition: transform 0.22s var(--ac-ease), box-shadow 0.22s var(--ac-ease);
+}
+
+.ac-kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ac-shadow-sm);
+}
+
+.ac-kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+}
+
+.ac-kpi-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--ac-forest-950);
+  line-height: 1.15;
+  margin-top: 0.85rem;
+}
+
+.ac-dash-panel {
+  background-color: var(--ac-surface);
+  border: 1px solid var(--ac-border);
+  border-radius: 20px;
+  padding: 1.6rem;
+  box-shadow: var(--ac-shadow-xs);
+  height: 100%;
+}
+
+.ac-quick-action {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--ac-border);
+  background-color: var(--ac-bg);
+  transition: all 0.2s ease;
+}
+
+.ac-quick-action:hover {
+  background-color: var(--ac-mint-50);
+  border-color: rgba(27, 107, 74, 0.24);
+}
+
+.ac-quick-action i {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background-color: var(--ac-mint-100);
+  color: var(--ac-emerald-700);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.ac-sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 37, 28, 0.5);
+  z-index: 1035;
+}
+
+.ac-sidebar-backdrop.show {
+  display: block;
+}
+
+/* Logout Button */
+.btn-ac-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.48rem 1rem;
+  border-radius: var(--ac-radius-pill);
+  border: 1.5px solid rgba(192, 57, 43, 0.28);
+  background-color: #fff8f7;
+  color: #b42318;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ac-ease), color 0.2s var(--ac-ease),
+    border-color 0.2s var(--ac-ease), transform 0.2s var(--ac-ease);
+}
+
+.btn-ac-logout:hover,
+.btn-ac-logout:focus-visible {
+  background-color: #b42318;
+  border-color: #b42318;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  .ac-auth-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .ac-auth-visual {
+    display: none;
+  }
+
+  .ac-auth-main {
+    padding: 1.5rem 1.2rem 2.5rem;
+  }
+
+  .ac-auth-topbar {
+    position: static;
+    margin-bottom: 1rem;
+  }
+
+  .ac-auth-card {
+    margin-top: 0.5rem;
+    padding: 1.85rem 1.45rem;
+  }
+
+  .ac-dash-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .ac-dash-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .ac-dash-main {
+    margin-left: 0;
+  }
+
+  .ac-dash-topbar {
+    padding: 0.85rem 1.1rem;
+  }
+
+  .ac-dash-content {
+    padding: 1.25rem 1.1rem 2rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ac-role-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ac-role-card-span {
+    grid-column: span 1;
+  }
+
+  .ac-otp-group {
+    gap: 0.4rem;
+  }
+
+  .ac-otp-input {
+    height: 50px;
+    font-size: 1.25rem;
+  }
+
+  .ac-dash-hero {
+    padding: 1.5rem;
+  }
+}
+
+/* Multi-Device Auth Alignment & Margins */
+.ac-auth-main {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  min-width: 0;
+}
+
+.ac-auth-card {
+  margin-top: clamp(0.75rem, 4vh, 4rem);
+  margin-bottom: clamp(1rem, 3vh, 2rem);
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+}
+
+@media (max-width: 991.98px) {
+  .ac-auth-topbar {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .ac-auth-card {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ac-auth-heading {
+    font-size: 1.38rem;
+  }
+  .ac-auth-sub {
+    font-size: 0.86rem;
+    margin-bottom: 1.25rem;
+  }
+  .ac-stepper {
+    margin-bottom: 1.35rem;
+  }
+  .ac-stepper-label {
+    font-size: 0.67rem;
+  }
+  .ac-stepper-dot {
+    width: 30px;
+    height: 30px;
+    font-size: 0.78rem;
+  }
+  .ac-review-row {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .ac-review-val {
+    text-align: left;
+  }
+  .ac-auth-card .btn-ac-lg {
+    width: 100%;
+  }
+}

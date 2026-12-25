@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — AgriConnect</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/logo.png?v=ac1">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo.png?v=ac1">
+  <link rel="apple-touch-icon" href="assets/images/logo.png?v=ac1">
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="ac-dash-body">
+
+  <!-- Top Header -->
+  <header class="ac-dash-topbar">
+    <div class="d-flex align-items-center gap-3">
+      <a class="ac-brand" href="index.html">
+        <span class="ac-brand-mark" aria-hidden="true">
+            <img src="assets/images/logo.png?v=ac1" alt="AgriConnect Logo" class="ac-brand-logo-img">
+          </span>
+        <span data-i18n-brand data-brand-accent="ac-brand-accent">Agri<span class="ac-brand-accent">Connect</span></span>
+      </a>
+      <span class="badge rounded-pill bg-success-subtle text-success fw-semibold px-3 py-2 d-none d-sm-inline-flex align-items-center gap-1">
+        <i class="bi bi-shield-check"></i> Admin Portal
+      </span>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <a href="index.html" class="btn-ac-secondary btn-ac-sm d-none d-md-inline-flex">
+        <i class="bi bi-globe"></i> Home
+      </a>
+      <button type="button" id="adminLogoutBtn" class="btn-ac-logout d-none">
+        <i class="bi bi-box-arrow-right"></i> <span class="d-none d-sm-inline">Logout</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container py-4 py-lg-5" style="max-width: 1240px;">
+    <!-- Unauthenticated / Non-Admin View -->
+    <div id="adminGate" class="d-none mx-auto" style="max-width: 460px;">
+      <div class="ac-auth-card my-4">
+        <div class="mb-3">
+          <div class="ac-service-icon icon-forest" style="width:56px;height:56px;font-size:1.5rem;">
+            <i class="bi bi-shield-lock-fill"></i>
+          </div>
+        </div>
+        <h1 class="h4 fw-bold mb-1">Admin Sign In</h1>
+        <p class="small text-muted mb-4">
+          Sign in with your authorized administrator account to review and approve new registrations.
+        </p>
+
+        <div id="adminGateAlert" class="alert d-none border-0 rounded-4 small mb-3" role="alert"></div>
+
+        <form id="adminLoginForm" novalidate>
+          <div class="mb-3">
+            <label for="adminEmail" class="form-label ac-form-label">Admin Email *</label>
+            <input type="email" id="adminEmail" class="form-control ac-form-control" placeholder="admin@yourdomain.com" required>
+          </div>
+          <div class="mb-4">
+            <label for="adminPassword" class="form-label ac-form-label">Password *</label>
+            <div class="ac-password-wrap">
+              <input type="password" id="adminPassword" class="form-control ac-form-control" placeholder="Enter password" required>
+              <button type="button" class="ac-password-toggle" id="adminPwdToggle" aria-label="Show password">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+          <button type="submit" id="adminSignInBtn" class="btn-ac-primary w-100">
+            <span class="btn-text">Access Approval Panel <i class="bi bi-arrow-right"></i></span>
+            <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Authenticated Admin Workspace -->
+    <div id="adminPanel" class="d-none">
+      <div class="ac-dash-hero mb-4">
+        <div class="row align-items-center g-3 position-relative">
+          <div class="col-lg-8">
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 small fw-semibold"
+                 style="background: rgba(255,255,255,0.14); color: #F0B85B;">
+              <i class="bi bi-shield-check"></i> Registration Approval Center
+            </div>
+            <h1>Pending Member Requests</h1>
+            <p class="text-white-50 mb-0">
+              Review newly registered accounts and approve or decline access. Approved members can sign in immediately.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <span class="badge rounded-pill bg-white text-dark px-3 py-2 fw-semibold">
+              <i class="bi bi-person-check text-emerald me-1"></i> <span id="adminEmailLabel">Admin</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="ac-kpi-card">
+            <div class="ac-kpi-icon icon-amber"><i class="bi bi-hourglass-split"></i></div>
+            <div class="ac-kpi-value" id="kpiPending">0</div>
+            <div class="fw-semibold small text-dark">Pending Approval</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="ac-kpi-card">
+            <div class="ac-kpi-icon icon-emerald"><i class="bi bi-check-circle-fill"></i></div>
+            <div class="ac-kpi-value" id="kpiApproved">0</div>
+            <div class="fw-semibold small text-dark">Approved Users</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="ac-kpi-card">
+            <div class="ac-kpi-icon icon-slate" style="background:#fdecea;color:#b42318;"><i class="bi bi-x-circle-fill"></i></div>
+            <div class="ac-kpi-value" id="kpiRejected">0</div>
+            <div class="fw-semibold small text-dark">Declined</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="ac-kpi-card">
+            <div class="ac-kpi-icon icon-teal"><i class="bi bi-people-fill"></i></div>
+            <div class="ac-kpi-value" id="kpiTotal">0</div>
+            <div class="fw-semibold small text-dark">Total Accounts</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="adminAlert" class="alert d-none border-0 rounded-4 small mb-3" role="status"></div>
+
+      <!-- Users Approval Table -->
+      <div class="ac-table-card">
+        <div class="ac-table-toolbar">
+          <div class="d-flex flex-wrap gap-2" role="tablist" aria-label="Filter status">
+            <button type="button" class="ac-role-btn active" data-filter-status="all">All Users</button>
+            <button type="button" class="ac-role-btn" data-filter-status="approved">Active</button>
+            <button type="button" class="ac-role-btn" data-filter-status="rejected">Disabled</button>
+          </div>
+
+          <div class="ac-input-icon-wrap" style="min-width:230px;max-width:300px;flex:1;">
+            <i class="bi bi-search"></i>
+            <input type="text" id="adminSearchInput" class="form-control form-control-sm ac-form-control py-2"
+                   placeholder="Search name, email, role...">
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table ac-data-table align-middle">
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Role</th>
+                <th>Contact</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th class="text-end">Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersBody">
+              <tr><td colspan="6" class="text-center py-5 text-muted">Loading users...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toastContainer" class="ac-toast-container d-grid gap-2"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/firebase-config.js?v=2"></script>
+  <script src="js/auth-service.js?v=3"></script>
+  <script>
+    (() => {
+      "use strict";
+      const auth = window.AgriAuth;
+      const esc = (v) => auth.escapeHtml(v ?? "");
+
+      let allUsers = [];
+      let statusFilter = "all";
+      let searchTerm = "";
+      let unsubUsers = null;
+
+      const gate = document.getElementById("adminGate");
+      const panel = document.getElementById("adminPanel");
+      const logoutBtn = document.getElementById("adminLogoutBtn");
+      const gateAlert = document.getElementById("adminGateAlert");
+
+      function showToast(msg, tone = "success") {
+        const wrap = document.getElementById("toastContainer");
+        const el = document.createElement("div");
+        el.className = `toast align-items-center text-bg-${tone === "danger" ? "danger" : "success"} border-0 show rounded-4 shadow`;
+        el.innerHTML = `<div class="d-flex"><div class="toast-body small fw-medium">${esc(msg)}</div><button type="button" class="btn-close btn-close-white me-2 m-auto"></button></div>`;
+        el.querySelector(".btn-close").addEventListener("click", () => el.remove());
+        wrap.appendChild(el);
+        setTimeout(() => el.remove(), 3500);
+      }
+
+      function showGateError(msg) {
+        gateAlert.className = "alert alert-danger border-0 rounded-4 small mb-3";
+        gateAlert.textContent = msg;
+      }
+
+      function renderTable() {
+        const active = allUsers.filter((u) => (u.accountStatus || "active") === "active").length;
+        const disabled = allUsers.filter((u) => u.accountStatus === "disabled").length;
+
+        document.getElementById("kpiPending").textContent = 0;
+        document.getElementById("kpiApproved").textContent = active;
+        document.getElementById("kpiRejected").textContent = disabled;
+        document.getElementById("kpiTotal").textContent = allUsers.length;
+
+        const q = searchTerm.trim().toLowerCase();
+        const filtered = allUsers.filter((u) => {
+          const st = u.accountStatus === "disabled" ? "disabled" : "active";
+          if (statusFilter === "approved" && st !== "active") return false;
+          if (statusFilter === "rejected" && st !== "disabled") return false;
+          if (statusFilter === "pending") return false;
+          if (!q) return true;
+          return [u.fullName, u.email, u.mobile, u.role, u.location]
+            .some((val) => String(val || "").toLowerCase().includes(q));
+        });
+
+        const tbody = document.getElementById("adminUsersBody");
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="6" class="text-center py-5 text-muted small">No accounts found.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered
+          .map((u) => {
+            const st = u.accountStatus === "disabled" ? "disabled" : "active";
+            const meta = auth.getRoleMeta(u.role);
+            const stClass = st === "active" ? "status-green" : "status-red";
+            const stLabel = st === "active" ? "Active" : "Disabled";
+
+            return `
+              <tr>
+                <td>
+                  <div class="fw-semibold text-dark">${esc(u.fullName || "Unnamed")}</div>
+                  <div class="small text-muted">${esc(u.createdAt ? new Date(u.createdAt).toLocaleDateString() : "")}</div>
+                </td>
+                <td>
+                  <span class="badge rounded-pill bg-success-subtle text-success">
+                    <i class="bi ${meta.icon} me-1"></i>${esc(meta.label)}
+                  </span>
+                </td>
+                <td class="small">
+                  <div>${esc(u.email || "—")}</div>
+                  <div class="text-muted">${esc(u.mobile || "—")}</div>
+                </td>
+                <td class="small">${esc(u.location || "—")}</td>
+                <td>
+                  <span class="ac-status-pill ${stClass}">${stLabel}</span>
+                </td>
+                <td class="text-end">
+                  <div class="ac-row-actions">
+                    ${
+                      st !== "active"
+                        ? `<button type="button" class="ac-act-quick" data-action="active" data-uid="${esc(u.uid)}">
+                            <i class="bi bi-check-lg"></i> Activate
+                          </button>`
+                        : `<button type="button" class="ac-act-btn danger" title="Disable" data-action="disabled" data-uid="${esc(u.uid)}">
+                            <i class="bi bi-slash-circle"></i>
+                          </button>`
+                    }
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        tbody.querySelectorAll("[data-action]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const uid = btn.dataset.uid;
+            const next = btn.dataset.action;
+            btn.disabled = true;
+            const res = await auth.setUserStatus(uid, next);
+            btn.disabled = false;
+            if (!res.ok) {
+              showToast(res.error, "danger");
+              return;
+            }
+            showToast(next === "active" ? "Account activated!" : "Account disabled.");
+          });
+        });
+      }
+
+      async function enterAdminPanel(profile) {
+        gate.classList.add("d-none");
+        panel.classList.remove("d-none");
+        logoutBtn.classList.remove("d-none");
+        document.getElementById("adminEmailLabel").textContent = profile.email || "Admin";
+
+        if (unsubUsers) unsubUsers();
+        unsubUsers = await auth.watchAllUsers((err, list) => {
+          if (err) {
+            const a = document.getElementById("adminAlert");
+            a.className = "alert alert-danger border-0 rounded-4 small mb-3";
+            a.textContent = err;
+            return;
+          }
+          allUsers = list;
+          renderTable();
+        });
+      }
+
+      // Filter & Search
+      document.querySelectorAll("[data-filter-status]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-filter-status]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          statusFilter = btn.dataset.filterStatus;
+          renderTable();
+        });
+      });
+
+      document.getElementById("adminSearchInput").addEventListener("input", (e) => {
+        searchTerm = e.target.value;
+        renderTable();
+      });
+
+      // Password toggle
+      document.getElementById("adminPwdToggle").addEventListener("click", () => {
+        const inp = document.getElementById("adminPassword");
+        const isPwd = inp.type === "password";
+        inp.type = isPwd ? "text" : "password";
+        document.getElementById("adminPwdToggle").innerHTML = `<i class="bi ${isPwd ? "bi-eye-slash" : "bi-eye"}"></i>`;
+      });
+
+      // Admin login form
+      document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        gateAlert.classList.add("d-none");
+        const btn = document.getElementById("adminSignInBtn");
+        btn.disabled = true;
+        btn.querySelector(".spinner-border").classList.remove("d-none");
+
+        const res = await auth.loginUser(
+          document.getElementById("adminEmail").value.trim(),
+          document.getElementById("adminPassword").value,
+          true
+        );
+
+        btn.disabled = false;
+        btn.querySelector(".spinner-border").classList.add("d-none");
+
+        if (!res.ok) {
+          showGateError(res.error);
+          return;
+        }
+        if (!res.isAdmin) {
+          await auth.logout();
+          showGateError("This account does not have administrator permissions.");
+          return;
+        }
+        enterAdminPanel(res.profile);
+      });
+
+      logoutBtn.addEventListener("click", async () => {
+        if (unsubUsers) { unsubUsers(); unsubUsers = null; }
+        await auth.logout();
+        window.location.href = "login.html";
+      });
+
+      // Boot check
+      (async () => {
+        const profile = await auth.getCurrentUserProfile();
+        if (!profile) {
+          gate.classList.remove("d-none");
+          return;
+        }
+        const isAdmin = await auth.checkIsAdmin();
+        if (!isAdmin) {
+          gate.classList.remove("d-none");
+          showGateError("Your current account is not authorized for the admin panel. Please sign in as an administrator.");
+          return;
+        }
+        enterAdminPanel(profile);
+      })();
+    })();
+  </script>
+</body>
+</html>

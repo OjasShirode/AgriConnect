@@ -1,0 +1,19 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs & temp files
+*.log
+*.tmp
+
+# Dependencies (if added later)
+node_modules/
+
+# Secrets / Private service account keys (never commit!)
+*serviceAccount*.json
+*adminsdk*.json
+.env
+.env.*

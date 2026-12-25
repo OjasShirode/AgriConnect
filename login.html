@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — AgriConnect</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/logo.png?v=ac1">
+  <link rel="shortcut icon" type="image/png" href="assets/images/logo.png?v=ac1">
+  <link rel="apple-touch-icon" href="assets/images/logo.png?v=ac1">
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="ac-auth-page">
+
+  <div class="ac-auth-shell">
+    <!-- Left Brand Panel -->
+    <aside class="ac-auth-visual" aria-label="AgriConnect overview">
+      <div class="ac-auth-visual-bg" style="background-image: url('assets/images/hero-farmland.jpg');"></div>
+      <div class="ac-auth-visual-scrim"></div>
+
+      <div class="ac-auth-visual-inner">
+        <a class="ac-brand ac-footer-brand mb-5" href="index.html">
+          <span class="ac-brand-mark" aria-hidden="true">
+            <img src="assets/images/logo.png?v=ac1" alt="AgriConnect Logo" class="ac-brand-logo-img">
+          </span>
+          <span data-i18n-brand data-brand-accent="text-gold">Agri<span class="text-gold">Connect</span></span>
+        </a>
+
+        <h1 class="display-6 fw-bold mb-3">Welcome back to your rural ecosystem.</h1>
+        <p class="text-white-50 mb-0">
+          Sign in to access your role-specific dashboard—connect with crop markets, skilled
+          workforce, equipment rentals, and agricultural guidance.
+        </p>
+
+        <div class="ac-auth-feature-list">
+          <div class="ac-auth-feature-item">
+            <i class="bi bi-shield-lock-fill"></i>
+            <div>
+              <strong>Role-Based Access</strong>
+              <span>Automatically routes you to the dashboard built for your agricultural role.</span>
+            </div>
+          </div>
+          <div class="ac-auth-feature-item">
+            <i class="bi bi-database-fill-check"></i>
+            <div>
+              <strong>Protected Account Access</strong>
+              <span>Your profile, role, and workspace stay private, encrypted, and always in sync.</span>
+            </div>
+          </div>
+          <div class="ac-auth-feature-item">
+            <i class="bi bi-phone-fill"></i>
+            <div>
+              <strong>Mobile-Friendly Entry</strong>
+              <span>Simple, clear controls designed for smooth access across phones and desktops.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ac-auth-visual-footer">
+        <span class="ac-role-chip">Farmer</span>
+        <span class="ac-role-chip">Labourer</span>
+        <span class="ac-role-chip">Buyer</span>
+        <span class="ac-role-chip">Supplier</span>
+        <span class="ac-role-chip">Equipment Owner</span>
+        <span class="ac-role-chip">Agri Expert</span>
+      </div>
+    </aside>
+
+    <!-- Right Auth Column -->
+    <main class="ac-auth-main">
+      <div class="ac-auth-topbar">
+        <a href="index.html" class="ac-back-link">
+          <i class="bi bi-arrow-left"></i> <span data-i18n="back_home">Back to Home</span>
+        </a>
+        <div data-lang-switcher></div>
+      </div>
+
+      <div class="ac-auth-card">
+        <!-- Mobile Brand Header -->
+        <a class="ac-brand d-inline-flex d-lg-none mb-3" href="index.html">
+          <span class="ac-brand-mark" aria-hidden="true">
+            <img src="assets/images/logo.png?v=ac1" alt="AgriConnect Logo" class="ac-brand-logo-img">
+          </span>
+          <span data-i18n-brand data-brand-accent="ac-brand-accent">Agri<span class="ac-brand-accent">Connect</span></span>
+        </a>
+
+        <h2 class="ac-auth-heading" data-i18n="login_title">Sign in to AgriConnect</h2>
+        <p class="ac-auth-sub" data-i18n="login_sub">Enter your email address and password to continue.</p>
+
+        <div id="setupNotice" class="alert alert-warning border-0 rounded-4 small d-none mb-3" role="status">
+          <i class="bi bi-exclamation-triangle-fill me-1"></i>
+          <span id="setupNoticeText"></span>
+        </div>
+
+        <div id="loginAlert" class="alert d-none border-0 rounded-4 small mb-3" role="alert"></div>
+
+        <!-- Tab 1: Email & Password -->
+        <form id="pageLoginForm" novalidate>
+          <div class="mb-3">
+            <label for="loginIdentifier" class="form-label ac-form-label" data-i18n="login_identifier">Email Address *</label>
+            <div class="ac-input-icon-wrap">
+              <i class="bi bi-envelope-fill"></i>
+              <input type="email" class="form-control ac-form-control" id="loginIdentifier"
+                     placeholder="you@example.com" autocomplete="email" required>
+            </div>
+            <div id="loginIdentifierErr" class="ac-field-error">Please enter a valid registered email address.</div>
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label for="loginPassword" class="form-label ac-form-label mb-0" data-i18n="login_password">Password *</label>
+              <button type="button" class="btn btn-link p-0 small fw-semibold text-emerald text-decoration-none"
+                      data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">
+                Forgot password?
+              </button>
+            </div>
+            <div class="ac-password-wrap">
+              <input type="password" class="form-control ac-form-control" id="loginPassword"
+                     placeholder="Enter your password" autocomplete="current-password" required minlength="6">
+              <button type="button" class="ac-password-toggle" data-toggle-target="loginPassword"
+                      aria-label="Show password">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div id="loginPasswordErr" class="ac-field-error">Password must be at least 6 characters.</div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="rememberMe" checked>
+              <label class="form-check-label small" for="rememberMe" data-i18n="login_remember">Remember me on this device</label>
+            </div>
+          </div>
+
+          <button type="submit" id="loginSubmitBtn" class="btn-ac-primary btn-ac-lg w-100">
+            <span class="btn-text"><span data-i18n="login_btn">Sign In</span> <i class="bi bi-box-arrow-in-right"></i></span>
+            <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <div class="text-center small text-muted mt-4 pt-3 border-top">
+          <span data-i18n="login_new">New to AgriConnect?</span>
+          <a href="register.html" class="fw-semibold text-emerald" data-i18n="login_create">Create an account</a>
+        </div>
+
+        <p class="text-center small text-muted mt-3 mb-0" style="font-size:0.74rem;">
+          <i class="bi bi-shield-check me-1 text-emerald"></i>
+          Your account and personal details are securely protected.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content ac-modal-content">
+        <div class="modal-header ac-modal-header-dark">
+          <div>
+            <h5 class="modal-title" id="forgotModalTitle">Reset your password</h5>
+            <div class="small text-white-50">We’ll send a reset link to your registered email.</div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body ac-modal-body">
+          <div id="forgotAlert" class="alert d-none border-0 rounded-4 small mb-3" role="status"></div>
+
+          <form id="forgotPasswordForm" novalidate>
+            <div class="mb-3">
+              <label for="forgotEmail" class="form-label ac-form-label">Registered Email Address *</label>
+              <div class="ac-input-icon-wrap">
+                <i class="bi bi-envelope-fill"></i>
+                <input type="email" class="form-control ac-form-control" id="forgotEmail"
+                       placeholder="you@example.com" required>
+              </div>
+              <div id="forgotEmailErr" class="ac-field-error">Please enter a valid email address.</div>
+            </div>
+            <button type="submit" id="forgotSubmitBtn" class="btn-ac-primary w-100">
+              Send Reset Link <i class="bi bi-send-fill"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/firebase-config.js?v=2"></script>
+  <script src="js/auth-service.js?v=4"></script>
+  <script>
+    (() => {
+      "use strict";
+      const auth = window.AgriAuth;
+
+      // Keep any configuration notice clean & silent for users (details logged in DevTools console)
+      const cfgErr = auth.getConfigError();
+      if (cfgErr) {
+        console.warn("[AgriConnect Developer Setup]", cfgErr);
+      }
+
+      // If already signed in, show friendly redirect banner
+      auth.getCurrentUserProfile().then((profile) => {
+        if (profile) {
+          const alertBox = document.getElementById("loginAlert");
+          alertBox.className = "alert alert-info border-0 rounded-4 small mb-3";
+          alertBox.innerHTML = `Already signed in as <strong>${auth.escapeHtml(profile.fullName)}</strong>. <a href="dashboard.html" class="fw-semibold text-emerald text-decoration-underline ms-1">Go to Dashboard</a>`;
+        }
+      });
+
+      // Show/Hide password toggles
+      document.querySelectorAll("[data-toggle-target]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const input = document.getElementById(btn.dataset.toggleTarget);
+          if (!input) return;
+          const isPwd = input.type === "password";
+          input.type = isPwd ? "text" : "password";
+          btn.setAttribute("aria-label", isPwd ? "Hide password" : "Show password");
+          btn.innerHTML = `<i class="bi ${isPwd ? "bi-eye-slash" : "bi-eye"}"></i>`;
+        });
+      });
+
+      function showAlert(el, message, type = "danger") {
+        el.className = `alert alert-${type} border-0 rounded-4 small mb-3`;
+        el.textContent = message;
+      }
+
+      // Login form submission
+      const loginForm = document.getElementById("pageLoginForm");
+      const identifierInput = document.getElementById("loginIdentifier");
+      const passwordInput = document.getElementById("loginPassword");
+      const identifierErr = document.getElementById("loginIdentifierErr");
+      const passwordErr = document.getElementById("loginPasswordErr");
+      const loginAlert = document.getElementById("loginAlert");
+      const submitBtn = document.getElementById("loginSubmitBtn");
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        loginAlert.classList.add("d-none");
+
+        const idVal = identifierInput.value.trim();
+        const pwdVal = passwordInput.value;
+        let valid = true;
+
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(idVal);
+        if (!isEmail) {
+          identifierInput.classList.add("is-invalid-custom");
+          identifierErr.classList.add("visible");
+          valid = false;
+        } else {
+          identifierInput.classList.remove("is-invalid-custom");
+          identifierErr.classList.remove("visible");
+        }
+
+        if (pwdVal.length < 6) {
+          passwordInput.classList.add("is-invalid-custom");
+          passwordErr.classList.add("visible");
+          valid = false;
+        } else {
+          passwordInput.classList.remove("is-invalid-custom");
+          passwordErr.classList.remove("visible");
+        }
+
+        if (!valid) return;
+
+        // Loading state
+        submitBtn.disabled = true;
+        submitBtn.querySelector(".spinner-border").classList.remove("d-none");
+
+        const remember = document.getElementById("rememberMe").checked;
+        const result = await auth.loginUser(idVal, pwdVal, remember);
+
+        submitBtn.disabled = false;
+        submitBtn.querySelector(".spinner-border").classList.add("d-none");
+
+        if (!result.ok) {
+          showAlert(loginAlert, result.error, "danger");
+          return;
+        }
+
+        if (result.isAdmin) {
+          showAlert(loginAlert, "Welcome back, Admin! Opening admin panel...", "success");
+        } else {
+          showAlert(loginAlert, `Signed in as ${result.profile.fullName}. Opening your dashboard...`, "success");
+        }
+        setTimeout(() => {
+          window.location.href = result.redirect || "dashboard.html";
+        }, 550);
+      });
+
+      // Forgot password modal form
+      const forgotForm = document.getElementById("forgotPasswordForm");
+      const forgotEmail = document.getElementById("forgotEmail");
+      const forgotEmailErr = document.getElementById("forgotEmailErr");
+      const forgotAlert = document.getElementById("forgotAlert");
+      const forgotBtn = document.getElementById("forgotSubmitBtn");
+
+      forgotForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        forgotAlert.classList.add("d-none");
+        const emailVal = forgotEmail.value.trim();
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          forgotEmail.classList.add("is-invalid-custom");
+          forgotEmailErr.classList.add("visible");
+          return;
+        }
+        forgotEmail.classList.remove("is-invalid-custom");
+        forgotEmailErr.classList.remove("visible");
+
+        forgotBtn.disabled = true;
+        const res = await auth.sendResetPassword(emailVal);
+        forgotBtn.disabled = false;
+
+        if (!res.ok) {
+          showAlert(forgotAlert, res.error, "danger");
+        } else {
+          showAlert(forgotAlert, res.message, "success");
+          forgotForm.reset();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

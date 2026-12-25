@@ -1,0 +1,508 @@
+/* ==========================================================================
+   AgriConnect — Upgraded Role-Based Dashboard Styles (Step 4)
+   Cohesive SaaS AgTech UI inspired by Harvesta / AgroControl / Mindweave
+   ========================================================================== */
+
+.ac-dash-body {
+  background-color: #f3f6f4;
+  min-height: 100vh;
+}
+
+.ac-dash-sidebar {
+  width: 274px;
+  padding: 1.35rem 1.05rem;
+  overflow-y: auto;
+}
+
+.ac-dash-sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.ac-dash-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+.ac-dash-role-chip {
+  margin-top: 1.15rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.ac-dash-role-chip-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(240, 184, 91, 0.18);
+  color: var(--ac-gold-400);
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.ac-dash-section-label {
+  font-size: 0.67rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.42);
+  padding: 0.9rem 0.85rem 0.35rem;
+}
+
+.ac-dash-nav {
+  margin: 0.25rem 0 auto;
+  gap: 0.22rem;
+}
+
+.ac-dash-count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.11);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.ac-dash-nav-item.active .ac-dash-count {
+  background: var(--ac-gold-400);
+  color: var(--ac-forest-950);
+}
+
+.ac-dash-main {
+  margin-left: 274px;
+}
+
+/* Top Bar Enhancements */
+.ac-icon-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--ac-border-strong);
+  background-color: #ffffff;
+  color: var(--ac-forest-900);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ac-icon-btn:hover {
+  background-color: var(--ac-mint-50);
+  border-color: var(--ac-emerald-600);
+}
+
+.ac-notif-dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background-color: #c0392b;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 2px solid #ffffff;
+}
+
+.ac-notif-menu {
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  border-radius: 18px;
+  border: 1px solid var(--ac-border);
+  box-shadow: var(--ac-shadow-lg);
+  padding: 0;
+  overflow: hidden;
+}
+
+.ac-notif-item {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--ac-border);
+  font-size: 0.84rem;
+}
+
+.ac-notif-item.unread {
+  background-color: var(--ac-mint-50);
+}
+
+.ac-notif-item:last-child {
+  border-bottom: none;
+}
+
+/* KPI Cards */
+.ac-kpi-card {
+  border-radius: 20px;
+  padding: 1.3rem 1.35rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.ac-kpi-value {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  margin-top: 0.75rem;
+}
+
+.ac-kpi-link {
+  cursor: pointer;
+}
+
+.ac-kpi-link:hover {
+  border-color: rgba(27, 107, 74, 0.34);
+}
+
+/* Charts */
+.ac-chart-box {
+  position: relative;
+  height: 265px;
+  width: 100%;
+}
+
+/* Pending Requests & Activity Lists */
+.ac-pending-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background-color: var(--ac-bg);
+  border: 1px solid var(--ac-border);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ac-pending-item:hover {
+  background-color: var(--ac-mint-50);
+  border-color: rgba(27, 107, 74, 0.22);
+}
+
+.ac-activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px dashed var(--ac-border);
+}
+
+.ac-activity-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ac-activity-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+/* Table Toolbar & Data Table */
+.ac-table-card {
+  background-color: var(--ac-surface);
+  border: 1px solid var(--ac-border);
+  border-radius: 22px;
+  box-shadow: var(--ac-shadow-xs);
+  overflow: hidden;
+}
+
+.ac-table-toolbar {
+  padding: 1.2rem 1.4rem;
+  border-bottom: 1px solid var(--ac-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  background-color: #fbfcfb;
+}
+
+.ac-data-table {
+  margin-bottom: 0;
+  font-size: 0.88rem;
+}
+
+.ac-data-table thead th {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ac-muted);
+  background-color: #f6f9f7;
+  border-bottom: 1px solid var(--ac-border);
+  padding: 0.85rem 1.15rem;
+  white-space: nowrap;
+}
+
+.ac-data-table tbody td {
+  padding: 0.9rem 1.15rem;
+  vertical-align: middle;
+  border-bottom-color: rgba(15, 61, 46, 0.06);
+  color: var(--ac-ink);
+}
+
+.ac-data-table tbody tr:hover {
+  background-color: #f8fbf9;
+}
+
+.ac-data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Semantic Status Pills */
+.ac-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--ac-radius-pill);
+  white-space: nowrap;
+}
+
+.ac-status-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.status-green {
+  background-color: #e4f5ec;
+  color: #166544;
+}
+.status-amber {
+  background-color: #fdf3dc;
+  color: #a9690b;
+}
+.status-blue {
+  background-color: #e7f0fb;
+  color: #1f569b;
+}
+.status-red {
+  background-color: #fdecea;
+  color: #b42318;
+}
+.status-slate {
+  background-color: #eef2f0;
+  color: #4b5e57;
+}
+
+/* Compact Table Action Buttons */
+.ac-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.32rem;
+  flex-wrap: nowrap;
+}
+
+.ac-act-btn {
+  width: 31px;
+  height: 31px;
+  border-radius: 9px;
+  border: 1px solid var(--ac-border-strong);
+  background-color: #ffffff;
+  color: var(--ac-text);
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.ac-act-btn:hover {
+  border-color: var(--ac-emerald-600);
+  color: var(--ac-emerald-700);
+  background-color: var(--ac-mint-50);
+}
+
+.ac-act-btn.danger:hover {
+  border-color: #c0392b;
+  color: #b42318;
+  background-color: #fdecea;
+}
+
+.ac-act-quick {
+  padding: 0.25rem 0.65rem;
+  height: 31px;
+  border-radius: 9px;
+  border: 1px solid rgba(27, 107, 74, 0.26);
+  background-color: var(--ac-mint-50);
+  color: var(--ac-emerald-700);
+  font-size: 0.74rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.ac-act-quick:hover {
+  background-color: var(--ac-emerald-700);
+  border-color: var(--ac-emerald-700);
+  color: #ffffff;
+}
+
+/* Role Switcher Card Grid inside Settings */
+.ac-role-switch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.65rem;
+}
+
+.ac-role-switch-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--ac-border-strong);
+  background-color: #fbfcfb;
+  color: var(--ac-ink);
+  font-size: 0.81rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.18s ease;
+}
+
+.ac-role-switch-btn i {
+  color: var(--ac-emerald-700);
+  font-size: 1rem;
+}
+
+.ac-role-switch-btn:hover {
+  border-color: var(--ac-emerald-600);
+  background-color: var(--ac-mint-50);
+}
+
+.ac-role-switch-btn.active {
+  border-color: var(--ac-forest-900);
+  background-color: var(--ac-forest-900);
+  color: #ffffff;
+}
+
+.ac-role-switch-btn.active i {
+  color: var(--ac-gold-400);
+}
+
+/* Mini Module KPI Strip */
+.ac-mini-stat {
+  background-color: var(--ac-surface);
+  border: 1px solid var(--ac-border);
+  border-radius: 14px;
+  padding: 0.85rem 1.05rem;
+}
+
+.ac-mini-stat-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ac-muted);
+}
+
+.ac-mini-stat-val {
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--ac-forest-950);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Toast Alert */
+.ac-toast-container {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 1080;
+}
+
+@media (max-width: 991.98px) {
+  .ac-dash-main {
+    margin-left: 0;
+  }
+  .ac-dash-content {
+    padding: clamp(1rem, 2.8vw, 1.5rem);
+  }
+  .ac-dash-topbar {
+    padding: 0.8rem 1rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ac-chart-box {
+    height: 225px;
+  }
+  .ac-table-toolbar {
+    padding: 0.95rem 1rem;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ac-table-toolbar > div {
+    width: 100%;
+  }
+  .ac-pending-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ac-pending-item > div:last-child {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ac-dash-panel,
+  .ac-table-card {
+    border-radius: 16px;
+  }
+  .ac-dash-panel {
+    padding: 1.15rem;
+  }
+  .ac-kpi-card {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+  .ac-kpi-value {
+    font-size: 1.38rem;
+  }
+  .ac-data-table {
+    font-size: 0.82rem;
+  }
+  .ac-data-table thead th,
+  .ac-data-table tbody td {
+    padding: 0.72rem 0.85rem;
+  }
+  .ac-toast-container {
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Smooth momentum touch scrolling for responsive tables */
+.table-responsive {
+  -webkit-overflow-scrolling: touch;
+}
